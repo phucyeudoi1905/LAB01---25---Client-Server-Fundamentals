@@ -5,77 +5,329 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PTW Website - Lab01</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
     <header class="header">
         <div class="container">
-            <h1 class="logo">🚀 PTW Website</h1>
+            <h1 class="logo">
+                <i class="fas fa-rocket"></i>
+                PTW Website
+            </h1>
             <nav class="nav">
-                <a href="#home" class="nav-link active">Trang chủ</a>
-                <a href="#about" class="nav-link">Giới thiệu</a>
-                <a href="#contact" class="nav-link">Liên hệ</a>
+                <a href="#home" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    Trang chủ
+                </a>
+                <a href="#server" class="nav-link">
+                    <i class="fas fa-server"></i>
+                    Server Info
+                </a>
+                <a href="#api" class="nav-link">
+                    <i class="fas fa-code"></i>
+                    API Testing
+                </a>
+                <a href="#monitor" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    Monitoring
+                </a>
             </nav>
         </div>
     </header>
 
     <main class="main">
+        <!-- Hero Section -->
         <section id="home" class="hero">
             <div class="container">
-                <h2 class="hero-title">Chào mừng đến với PTW Website</h2>
-                <p class="hero-subtitle">Dự án Lab01 - Static Web Server với HTTP Client từ đầu</p>
-                <div class="hero-buttons">
-                    <button id="getServerInfo" class="btn btn-primary">Lấy thông tin Server</button>
-                    <button id="getTimestamp" class="btn btn-secondary">Lấy Timestamp</button>
-                    <button id="testExternalAPI" class="btn btn-success">Test GitHub API</button>
-                </div>
-            </div>
-        </section>
-
-        <section class="server-info">
-            <div class="container">
-                <h3>Thông tin Server</h3>
-                <div id="serverInfoDisplay" class="info-display">
-                    <p>Nhấn nút "Lấy thông tin Server" để xem thông tin</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="api-testing">
-            <div class="container">
-                <h3>API Testing</h3>
-                <div class="test-form">
-                    <div class="form-group">
-                        <label for="apiUrl">API URL:</label>
-                        <input type="text" id="apiUrl" placeholder="https://api.github.com/users/octocat" value="https://api.github.com/users/octocat">
+                <div class="hero-content">
+                    <h2 class="hero-title">Chào mừng đến với PTW Website</h2>
+                    <p class="hero-subtitle">Dự án Lab01 - Static Web Server với HTTP Client </p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="fas fa-server"></i>
+                            <span>Express.js Server</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-code"></i>
+                            <span>Custom HTTP Client</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Network Monitoring</span>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="requestMethod">Method:</label>
-                        <select id="requestMethod">
-                            <option value="GET">GET</option>
-                            <option value="POST">POST</option>
-                        </select>
+                    <div class="hero-buttons">
+                        <button id="getServerInfo" class="btn btn-primary">
+                            <i class="fas fa-info-circle"></i>
+                            Lấy thông tin Server
+                        </button>
+                        <button id="getTimestamp" class="btn btn-secondary">
+                            <i class="fas fa-clock"></i>
+                            Lấy Timestamp
+                        </button>
+                        <button id="testExternalAPI" class="btn btn-success">
+                            <i class="fab fa-github"></i>
+                            Test GitHub API
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Server Information Section -->
+        <section id="server" class="server-info">
+            <div class="container">
+                <div class="section-header">
+                    <h3><i class="fas fa-server"></i> Thông tin Server</h3>
+                    <p class="section-description">Xem thông tin chi tiết về server và hệ thống</p>
+                </div>
+                <div id="serverInfoDisplay" class="info-display">
+                    <div class="info-placeholder">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Nhấn nút "Lấy thông tin Server" để xem thông tin chi tiết</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Testing Section -->
+        <section id="api" class="api-testing">
+            <div class="container">
+                <div class="section-header">
+                    <h3><i class="fas fa-code"></i> API Testing</h3>
+                    <p class="section-description">Kiểm tra các API endpoints và gửi requests</p>
+                </div>
+                <div class="test-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="apiUrl">
+                                <i class="fas fa-link"></i>
+                                API URL:
+                            </label>
+                            <input type="text" id="apiUrl" placeholder="https://api.github.com/users/octocat" value="https://api.github.com/users/octocat">
+                        </div>
+                        <div class="form-group">
+                            <label for="requestMethod">
+                                <i class="fas fa-method"></i>
+                                Method:
+                            </label>
+                            <select id="requestMethod">
+                                <option value="GET">GET</option>
+                                <option value="POST">POST</option>
+                                <option value="PUT">PUT</option>
+                                <option value="DELETE">DELETE</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="form-buttons">
-                        <button id="sendRequest" class="btn btn-primary">Gửi Request</button>
-                        <button id="testLocalPOST" class="btn btn-success">Test Local POST</button>
+                        <button id="sendRequest" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Gửi Request
+                        </button>
+                        <button id="testLocalPOST" class="btn btn-success">
+                            <i class="fas fa-home"></i>
+                            Test Local POST
+                        </button>
+                        <button id="testJSONPlaceholder" class="btn btn-warning">
+                            <i class="fas fa-external-link-alt"></i>
+                            Test JSONPlaceholder
+                        </button>
                     </div>
                 </div>
                 <div id="apiResponse" class="response-display">
-                    <p>Kết quả API sẽ hiển thị ở đây</p>
+                    <div class="response-placeholder">
+                        <i class="fas fa-code"></i>
+                        <p>Kết quả API sẽ hiển thị ở đây</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="network-monitoring">
+        <!-- Network Monitoring Section -->
+        <section id="monitor" class="network-monitoring">
             <div class="container">
-                <h3>Network Monitoring</h3>
-                <div class="monitoring-controls">
-                    <button id="startMonitoring" class="btn btn-info">Bắt đầu Monitoring</button>
-                    <button id="stopMonitoring" class="btn btn-warning">Dừng Monitoring</button>
-                    <button id="clearLogs" class="btn btn-danger">Xóa Logs</button>
+                <div class="section-header">
+                    <h3><i class="fas fa-chart-line"></i> Network Monitoring</h3>
+                    <p class="section-description">Theo dõi và phân tích network traffic</p>
                 </div>
+                <div class="monitoring-controls">
+                    <button id="startMonitoring" class="btn btn-info">
+                        <i class="fas fa-play"></i>
+                        Bắt đầu Monitoring
+                    </button>
+                    <button id="stopMonitoring" class="btn btn-warning">
+                        <i class="fas fa-stop"></i>
+                        Dừng Monitoring
+                    </button>
+                    <button id="clearLogs" class="btn btn-danger">
+                        <i class="fas fa-trash"></i>
+                        Xóa Logs
+                    </button>
+                    <button id="analyzeTraffic" class="btn btn-primary">
+                        <i class="fas fa-chart-bar"></i>
+                        Phân tích Traffic
+                    </button>
+                </div>
+                <div class="monitoring-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalRequests">0</span>
+                        <span class="stat-label">Total Requests</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="successRequests">0</span>
+                        <span class="stat-label">Success</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="errorRequests">0</span>
+                        <span class="stat-label">Errors</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="avgResponseTime">0ms</span>
+                        <span class="stat-label">Avg Response</span>
+                    </div>
+                </div>
+                
+                <!-- Traffic Analysis Section -->
+                <div class="traffic-analysis">
+                    <div class="analysis-header">
+                        <h4><i class="fas fa-chart-pie"></i> Phân tích Traffic</h4>
+                        <p>Phân loại và thống kê các loại requests khác nhau</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <div class="analysis-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="analysis-content">
+                                <h5>Static Requests</h5>
+                                <div class="analysis-stats">
+                                    <div class="stat-row">
+                                        <span>HTML/CSS/JS:</span>
+                                        <span id="staticAssets">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Images:</span>
+                                        <span id="staticImages">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Fonts:</span>
+                                        <span id="staticFonts">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Total:</span>
+                                        <span id="totalStatic" class="highlight">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <div class="analysis-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="analysis-content">
+                                <h5>Dynamic Requests</h5>
+                                <div class="analysis-stats">
+                                    <div class="stat-row">
+                                        <span>API Calls:</span>
+                                        <span id="dynamicAPI">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Data Fetch:</span>
+                                        <span id="dynamicData">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>External:</span>
+                                        <span id="dynamicExternal">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Total:</span>
+                                        <span id="totalDynamic" class="highlight">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <div class="analysis-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="analysis-content">
+                                <h5>Request Types</h5>
+                                <div class="analysis-stats">
+                                    <div class="stat-row">
+                                        <span>GET:</span>
+                                        <span id="requestGET">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>POST:</span>
+                                        <span id="requestPOST">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Other:</span>
+                                        <span id="requestOther">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Total:</span>
+                                        <span id="totalMethods" class="highlight">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <div class="analysis-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="analysis-content">
+                                <h5>Performance Metrics</h5>
+                                <div class="analysis-stats">
+                                    <div class="stat-row">
+                                        <span>Fast (&lt;100ms):</span>
+                                        <span id="performanceFast">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Medium (100-500ms):</span>
+                                        <span id="performanceMedium">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Slow (&gt;500ms):</span>
+                                        <span id="performanceSlow">0</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span>Avg:</span>
+                                        <span id="performanceAvg" class="highlight">0ms</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-charts">
+                        <div class="chart-container">
+                            <h5><i class="fas fa-chart-pie"></i> Phân bố Request Types</h5>
+                            <div id="requestTypeChart" class="chart-placeholder">
+                                <i class="fas fa-chart-pie"></i>
+                                <p>Nhấn "Phân tích Traffic" để xem biểu đồ</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h5><i class="fas fa-chart-bar"></i> Performance Distribution</h5>
+                            <div id="performanceChart" class="chart-placeholder">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Nhấn "Phân tích Traffic" để xem biểu đồ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
                 <div id="networkLogs" class="logs-display">
-                    <p>Network logs sẽ hiển thị ở đây</p>
+                    <div class="logs-placeholder">
+                        <i class="fas fa-list"></i>
+                        <p>Network logs sẽ hiển thị ở đây</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -83,7 +335,23 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 PTW Team. Lab01 Project.</p>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-rocket"></i> PTW Team</h4>
+                    <p>Lab01 Project - Static Web Server với HTTP Client từ đầu</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-tools"></i> Technologies</h4>
+                    <p>Node.js, Express.js, Vanilla JavaScript</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-calendar"></i> Version</h4>
+                    <p>v1.0.0 - 2024</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PTW Team. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
