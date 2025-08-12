@@ -1,5 +1,4 @@
-// PTW Website - Client-side JavaScript
-// Sử dụng AJAX calls thay vì fetch/axios
+
 
 class PTWClient {
     constructor() {
@@ -38,17 +37,32 @@ class PTWClient {
             }
         };
         
+        // Track logged resources to avoid duplicates
+        this.loggedResources = new Set();
+        
         this.init();
     }
 
     init() {
-        this.bindEvents();
-        this.loadServerInfo();
-        this.startNetworkMonitoring();
+        // Initialize event listeners
+        this.setupEventListeners();
+        
+        // Load initial server info
+        this.getServerInfo();
+        
+        // Log initial static resources
+        this.logInitialStaticResources();
+        
+        // Start observing network performance
+        this.observeNetworkPerformance();
+        
+        // Update stats display
         this.updateStatsDisplay();
+        
+        console.log('PTW Client initialized');
     }
 
-    bindEvents() {
+    setupEventListeners() {
         // Server info buttons
         document.getElementById('getServerInfo').addEventListener('click', () => {
             this.getServerInfo();
@@ -115,7 +129,32 @@ class PTWClient {
         });
     }
 
-    // Custom HTTP Client implementation (không sử dụng fetch/axios)
+    // Log initial static resources that were loaded when page loaded
+    logInitialStaticResources() {
+        // Log the main HTML page load
+        this.logNetworkActivity('GET', window.location.pathname || '/', 200, 'success', 'Page load');
+        this.categorizeRequest('GET', window.location.pathname || '/', 200, 'success', 'Page load');
+        
+        // Log CSS file load
+        this.logNetworkActivity('GET', '/style.css', 200, 'success', 'CSS load');
+        this.categorizeRequest('GET', '/style.css', 200, 'success', 'CSS load');
+        
+        // Log JS file load
+        this.logNetworkActivity('GET', '/script.js', 200, 'success', 'JS load');
+        this.categorizeRequest('GET', '/script.js', 200, 'success', 'JS load');
+        
+        // Log Font Awesome CDN load (external resource)
+        this.logNetworkActivity('GET', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css', 200, 'success', 'External CSS load');
+        this.categorizeRequest('GET', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css', 200, 'success', 'External CSS load');
+        
+        // Update display immediately
+        this.updateTrafficAnalysisDisplay();
+        
+        // Generate charts with initial data
+        this.generateCharts();
+    }
+
+    // Custom HTTP Client implementation 
     async makeRequest(url, options = {}) {
         const startTime = Date.now();
         
@@ -694,6 +733,9 @@ class PTWClient {
                 this.trafficAnalysis.performance.slow++;
             }
         }
+        
+        // Auto-generate charts when data changes
+        this.generateCharts();
     }
     
     isStaticResource(url) {
@@ -952,6 +994,60 @@ class PTWClient {
             this.displayServerInfo(response.data);
         } catch (error) {
             console.log('Server not ready yet:', error.message);
+        }
+    }
+
+    // Observe network performance to track all resource loads
+    observeNetworkPerformance() {
+        if ('PerformanceObserver' in window) {
+            try {
+                const observer = new PerformanceObserver((list) => {
+                    list.getEntries().forEach((entry) => {
+                        if (entry.entryType === 'resource') {
+                            this.logResourceLoad(entry);
+                        }
+                    });
+                });
+                
+                observer.observe({ entryTypes: ['resource'] });
+                console.log('Network performance observer started');
+            } catch (error) {
+                console.log('PerformanceObserver not supported, using fallback method');
+                this.fallbackResourceTracking();
+            }
+        } else {
+            console.log('PerformanceObserver not supported, using fallback method');
+            this.fallbackResourceTracking();
+        }
+    }
+
+    // Fallback method to track resources that are already loaded
+    fallbackResourceTracking() {
+        // Get all resources that were already loaded
+        const resources = performance.getEntriesByType('resource');
+        resources.forEach(entry => {
+            this.logResourceLoad(entry);
+        });
+    }
+
+    // Log a resource load entry
+    logResourceLoad(entry) {
+        const url = entry.name;
+        const duration = Math.round(entry.duration);
+        const status = entry.transferSize > 0 ? 200 : 0;
+        
+        // Only log if not already logged
+        if (!this.loggedResources.has(url)) {
+            this.loggedResources.add(url);
+            
+            this.logNetworkActivity('GET', url, status, 'success', `Resource load: ${duration}ms`);
+            this.categorizeRequest('GET', url, status, 'success', `Resource load: ${duration}ms`);
+            
+            // Update display
+            this.updateTrafficAnalysisDisplay();
+            
+            // Generate charts with updated data
+            this.generateCharts();
         }
     }
 }
