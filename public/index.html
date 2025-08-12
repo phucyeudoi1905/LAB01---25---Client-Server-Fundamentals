@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PTW Website - Lab01</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🚀 PTW Website</h1>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Trang chủ</a>
+                <a href="#about" class="nav-link">Giới thiệu</a>
+                <a href="#contact" class="nav-link">Liên hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <h2 class="hero-title">Chào mừng đến với PTW Website</h2>
+                <p class="hero-subtitle">Dự án Lab01 - Static Web Server với HTTP Client từ đầu</p>
+                <div class="hero-buttons">
+                    <button id="getServerInfo" class="btn btn-primary">Lấy thông tin Server</button>
+                    <button id="getTimestamp" class="btn btn-secondary">Lấy Timestamp</button>
+                    <button id="testExternalAPI" class="btn btn-success">Test GitHub API</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="server-info">
+            <div class="container">
+                <h3>Thông tin Server</h3>
+                <div id="serverInfoDisplay" class="info-display">
+                    <p>Nhấn nút "Lấy thông tin Server" để xem thông tin</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="api-testing">
+            <div class="container">
+                <h3>API Testing</h3>
+                <div class="test-form">
+                    <div class="form-group">
+                        <label for="apiUrl">API URL:</label>
+                        <input type="text" id="apiUrl" placeholder="https://api.github.com/users/octocat" value="https://api.github.com/users/octocat">
+                    </div>
+                    <div class="form-group">
+                        <label for="requestMethod">Method:</label>
+                        <select id="requestMethod">
+                            <option value="GET">GET</option>
+                            <option value="POST">POST</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons">
+                        <button id="sendRequest" class="btn btn-primary">Gửi Request</button>
+                        <button id="testLocalPOST" class="btn btn-success">Test Local POST</button>
+                    </div>
+                </div>
+                <div id="apiResponse" class="response-display">
+                    <p>Kết quả API sẽ hiển thị ở đây</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="network-monitoring">
+            <div class="container">
+                <h3>Network Monitoring</h3>
+                <div class="monitoring-controls">
+                    <button id="startMonitoring" class="btn btn-info">Bắt đầu Monitoring</button>
+                    <button id="stopMonitoring" class="btn btn-warning">Dừng Monitoring</button>
+                    <button id="clearLogs" class="btn btn-danger">Xóa Logs</button>
+                </div>
+                <div id="networkLogs" class="logs-display">
+                    <p>Network logs sẽ hiển thị ở đây</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PTW Team. Lab01 Project.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
